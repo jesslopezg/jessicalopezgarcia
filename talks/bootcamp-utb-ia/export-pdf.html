@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exportar PDF · Bootcamp UTB</title><link rel="stylesheet" href="/styles.css"><main class="section"><div class="wrap"><h1>Presentación en PDF</h1><p>Bootcamp UTB · Inteligencia artificial aplicada · 52 diapositivas</p><button class="button primary" id="download">Generar y descargar PDF</button><p role="status" id="status"></p><a href="./">Volver al bootcamp</a></div></main>
+<script>
+const btn=document.getElementById('download'),status=document.getElementById('status');
+const enc=new TextEncoder(),bytes=s=>enc.encode(s);
+const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=900;
+const ctx=canvas.getContext('2d');
+const reset=`
+html,body{margin:0!important;padding:0!important;width:1600px;height:900px;background:white;overflow:hidden}
+.slide{position:relative!important;inset:auto!important;display:block!important;width:1600px!important;height:900px!important;visibility:visible!important;opacity:1!important;transform:none!important;overflow:hidden}
+.slide *{animation:none!important;transition:none!important}
+.slide .r,.slide .z,.slide .w,.slide .l{opacity:1!important;transform:none!important;clip-path:none!important}
+.slide .bar{width:var(--v)!important}.slide .vbar{height:var(--v)!important}.slide .donut{opacity:1!important;transform:none!important}.slide svg .draw{stroke-dashoffset:0!important}
+`;
+function xml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+async function render(s,css,logo,i){
+ const node=s.cloneNode(true);node.classList.add('active');
+ const lk=logo.cloneNode(true);if(i===0)lk.classList.add('big');node.appendChild(lk);
+ const num=document.createElement('div');num.className='num';num.textContent=String(i+1).padStart(2,'0');node.appendChild(num);
+ const xhtml='<div xmlns="http://www.w3.org/1999/xhtml"><style>'+xml(css+reset)+'</style>'+new XMLSerializer().serializeToString(node)+'</div>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><foreignObject width="1600" height="900">'+xhtml+'</foreignObject></svg>';
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();ctx.fillStyle='#fff';ctx.fillRect(0,0,1600,900);ctx.drawImage(im,0,0);
+ const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.88));if(!blob||blob.size<5000)throw Error('Diapositiva vacía: '+(i+1));return new Uint8Array(await blob.arrayBuffer());
+}
+function makePdf(jpegs){
+ const out=[],offset=[0];let len=0;
+ const put=b=>{if(typeof b==='string')b=bytes(b);out.push(b);len+=b.length;};
+ const obj=(n,parts)=>{offset[n]=len;put(n+' 0 obj\n');for(const p of parts)put(p);put('\nendobj\n');};
+ put('%PDF-1.4\n');obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+ obj(2,['<< /Type /Pages /Count '+jpegs.length+' /Kids ['+jpegs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
+ jpegs.forEach((img,i)=>{const n=3+i*3,stream='q 1200 0 0 675 0 0 cm /Im0 Do Q\n';
+ obj(n,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1200 675] /Resources << /XObject << /Im0 '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>']);
+ obj(n+1,['<< /Type /XObject /Subtype /Image /Width 1600 /Height 900 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n',img,'\nendstream']);
+ obj(n+2,['<< /Length '+bytes(stream).length+' >>\nstream\n',stream,'endstream']);});
+ const start=len;put('xref\n0 '+offset.length+'\n0000000000 65535 f \n');for(let n=1;n<offset.length;n++)put(String(offset[n]).padStart(10,'0')+' 00000 n \n');put('trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');return new Blob(out,{type:'application/pdf'});
+}
+btn.addEventListener('click',async()=>{btn.disabled=true;try{status.textContent='Preparando las diapositivas…';const r=await fetch('slides.html');if(!r.ok)throw Error('Presentación no disponible');const doc=new DOMParser().parseFromString(await r.text(),'text/html');const slides=[...doc.querySelectorAll('.slide')],logo=doc.querySelector('#lockup').content.firstElementChild,css=[...doc.querySelectorAll('style')].map(x=>x.textContent).join('\n');if(slides.length!==52)throw Error('Número incorrecto de diapositivas');const images=[];for(let i=0;i<slides.length;i++){status.textContent='Exportando diapositiva '+(i+1)+' de '+slides.length;images.push(await render(slides[i],css,logo,i));}const url=URL.createObjectURL(makePdf(images));const a=document.createElement('a');a.href=url;a.download='Bootcamp_UTB_IA_aplicada.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='PDF generado: 52 diapositivas.';}catch(e){status.textContent='No se pudo exportar: '+e.message;}finally{btn.disabled=false;}});
+</script></html>
