@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De los copilotos a los agentes autónomos — Jessica López García</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&family=Inter:wght@400;600&display=swap">
+<style>:root{--navy:#07142E;--panel:#0F2452;--tec:#0039A6;--cyan:#3FD0E8;--light:#F4F7FC;--ink:#0A1A3F;--soft:#B9C6E4;--body:#44506A;--line:#1E3A78}
+section{padding:128px;font-family:'Inter',Arial,sans-serif;color:var(--light);background:var(--navy);display:flex;flex-direction:column}
+section.dark{background:radial-gradient(circle at 85% 15%,#123A8C 0%,rgba(7,20,46,0) 45%),radial-gradient(circle at 10% 95%,#0B2D6E 0%,rgba(7,20,46,0) 40%),#07142E}
+section.light{background:#F4F7FC;color:var(--ink)}
+section.blue{background:linear-gradient(135deg,#0039A6 0%,#07142E 100%)}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;margin:0}
+h2{font-size:64px;font-weight:800;line-height:1.08;letter-spacing:-1px}
+h3{font-size:32px;font-weight:700;line-height:1.2}
+p{margin:0;font-size:28px;line-height:1.45}
+.eyebrow{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--cyan);margin-bottom:24px}
+section.light .eyebrow{color:var(--tec)}
+section.light h2{color:var(--ink)}
+section.light p{color:var(--body)}
+.soft{color:var(--soft)}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA0C8}
+section.light .source{color:#5C6886}
+.with-foot{padding:128px 128px 160px}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.d5{animation-delay:.6s}.d6{animation-delay:.72s}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes glow{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1.2) both}
+.glow{animation:glow 1s ease-out both}
+.bar{width:120px;height:8px;background:var(--cyan);border-radius:4px;margin:36px 0}
+.cover-title{font-size:96px;font-weight:800;line-height:1.02;letter-spacing:-2px;width:1300px}
+.cover-title b{color:var(--cyan);font-weight:800}
+.cover-sub{font-size:32px;color:var(--soft);width:1200px}
+.speaker{font-family:'Montserrat',Arial,sans-serif;font-size:32px;font-weight:700;color:var(--light)}
+.meta{font-size:24px;color:var(--soft)}
+.cols{display:flex;gap:40px;margin-top:56px}
+.card{flex:1;background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:24px;padding:40px}
+section.light .card{background:#FFFFFF;border:2px solid #D7DEEE}
+.card h3{margin-bottom:16px}
+.card p{font-size:26px;color:var(--soft)}
+section.light .card p{color:var(--body)}
+.card.hl{border-color:var(--cyan);background:rgba(63,208,232,.08)}
+section.light .card.hl{border-color:var(--tec);background:#EAF0FC}
+.tag{display:inline-block;font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--navy);background:var(--cyan);border-radius:40px;padding:6px 20px;margin-bottom:24px}
+section.light .tag{background:var(--tec);color:#FFFFFF}
+.big{font-family:'Montserrat',Arial,sans-serif;font-size:120px;font-weight:800;line-height:1;color:var(--cyan);letter-spacing:-3px}
+section.light .big{color:var(--tec)}
+.big.sm{font-size:96px}
+.stat p{font-size:26px;margin-top:16px}
+.steps{display:flex;gap:0;margin-top:64px;align-items:stretch}
+.step{flex:1;padding:36px 32px;border-top:8px solid var(--line);background:rgba(255,255,255,.03)}
+.step h3{font-size:30px;margin:12px 0}
+.step p{font-size:24px;color:var(--soft)}
+.step .n{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:800;color:var(--cyan)}
+.step.s1{border-top-color:#2A4A8F}.step.s2{border-top-color:#2F6FD6}.step.s3{border-top-color:#2FA9D9}.step.s4{border-top-color:#3FD0E8;background:rgba(63,208,232,.08)}
+.statement{font-family:'Montserrat',Arial,sans-serif;font-size:72px;font-weight:800;line-height:1.1;letter-spacing:-1px;width:1500px}
+.statement b{color:var(--cyan)}
+.quote{font-family:'Montserrat',Arial,sans-serif;font-size:44px;font-weight:600;line-height:1.3;border-left:8px solid var(--cyan);padding-left:40px;margin-top:48px;width:1500px}
+.list p{font-size:28px;padding:20px 0;border-bottom:2px solid var(--line)}
+section.light .list p{border-bottom:2px solid #D7DEEE}
+.list b{color:var(--cyan)}
+section.light .list b{color:var(--tec)}
+table{border-collapse:collapse;width:1664px;margin-top:48px}
+th{font-family:'Montserrat',Arial,sans-serif;font-size:26px;text-align:left;padding:20px 24px;background:var(--tec);color:#FFFFFF}
+td{font-size:26px;padding:20px 24px;border-bottom:2px solid #D7DEEE;color:var(--body)}
+td.k{font-weight:600;color:var(--ink)}
+.fragment{opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+.fragment.visible{opacity:1;transform:translateY(0)}
+.fragment.visible.dimmable{opacity:.45}
+.fragment.visible.current-fragment{opacity:1}
+.bar{animation:grow .9s cubic-bezier(.2,.7,.2,1) .3s both;transform-origin:left center}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tl{display:flex;margin-top:80px;position:relative}
+.tl-item{flex:1;padding:0 20px 0 0}
+.tl-dot{width:28px;height:28px;border-radius:14px;background:#3FD0E8;margin-bottom:24px;box-shadow:0 0 24px #3FD0E8}
+.tl-year{font-family:'Montserrat',Arial,sans-serif;font-size:44px;font-weight:800;color:#FFFFFF}
+.tl-item p{font-size:24px;color:var(--soft);margin-top:8px}
+.tl-line{position:absolute;left:0;top:13px;width:1664px;height:2px;background:#1E3A78}
+.idea{display:flex;gap:40px;align-items:baseline;padding:28px 0;border-bottom:2px solid var(--line)}
+.idea .num{font-family:'Montserrat',Arial,sans-serif;font-size:72px;font-weight:800;color:#3FD0E8;width:120px}
+.idea p{font-size:36px;font-weight:600;color:#F4F7FC;width:1400px}
+.chip{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:800;letter-spacing:3px;color:#07142E;background:#3FD0E8;border-radius:40px;padding:10px 26px}
+.chip.ghost{background:rgba(63,208,232,.08);color:#F4F7FC;border:2px solid #3FD0E8;font-weight:600;letter-spacing:1px}
+.chip-name{font-family:'Montserrat',Arial,sans-serif;font-size:26px;font-weight:700;color:#07142E;background:#F4F7FC;border-radius:40px;padding:12px 30px;box-shadow:0 10px 40px rgba(63,208,232,.45)}
+section.cover img{box-shadow:0 0 80px rgba(63,208,232,.45)}
+.spin{animation:spin 40s linear infinite}
+.spin-rev{animation:spin 26s linear infinite reverse}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pill{display:inline-block;font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:3px;color:#3FD0E8;border:2px solid #3FD0E8;border-radius:40px;padding:10px 28px}
+.datepill{display:inline-block;font-family:'Montserrat',Arial,sans-serif;font-size:28px;font-weight:700;color:#07142E;background:#3FD0E8;border-radius:40px;padding:14px 32px;box-shadow:0 0 40px rgba(63,208,232,.5)}
+.chip{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:600;color:#B9C6E4;background:rgba(15,36,82,.8);border:1px solid #1E3A78;border-radius:12px;padding:10px 20px}
+.ex{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:48px}
+.ex .card h3{font-size:28px}
+.ex .card p{font-size:24px}
+
+
+html,body{margin:0;height:100%;background:#050E22;overflow:hidden;cursor:default}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.frame{position:absolute;inset:0;display:none}
+.frame.active{display:block;animation:enter .6s cubic-bezier(.2,.7,.2,1) both}
+.frame.active.push{animation:enterPush .6s cubic-bezier(.2,.7,.2,1) both}
+.frame.active.back{animation:enterBack .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+@keyframes enterPush{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:none}}
+@keyframes enterBack{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}
+#progress{position:fixed;left:0;bottom:0;height:4px;background:#3FD0E8;transition:width .4s;z-index:10}
+#counter{position:fixed;right:20px;bottom:12px;font:14px Inter,Arial,sans-serif;color:#8FA0C8;z-index:10;opacity:.7}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:35%;overflow:auto;background:rgba(5,14,34,.96);color:#F4F7FC;font:20px/1.5 Inter,Arial,sans-serif;padding:20px 32px;border-top:3px solid #3FD0E8;display:none;z-index:20}
+#help{position:fixed;left:20px;bottom:12px;font:13px Inter,Arial,sans-serif;color:#8FA0C8;z-index:10;opacity:.6;transition:opacity 1s}
+</style></head>
+<body>
+<div id="stage">
+<div class="frame" data-notes="[Min 0–2] Bienvenida. Agradecer a la Sociedad de Estudiantes de la MNA del Tec. Promesa de la charla: datos verificables, dos casos reales con fuentes, y un marco práctico para decidir cuándo un agente sí vale la pena."><section id="cover" class="dark" data-transition="fade" style="justify-content:center;padding:128px 128px 160px">
+<svg aria-label="Fondo de red de datos y ondas" class="glow" style="position:absolute;left:0;top:0;width:1920px;height:1080px" viewBox="0 0 1920 1080">
+<defs><pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#3FD0E8" fill-opacity=".12"/></pattern>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1F5BD8" stop-opacity=".55"/><stop offset="1" stop-color="#07142E" stop-opacity="0"/></radialGradient>
+<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#07142E"/><stop offset=".55" stop-color="#07142E" stop-opacity="0"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#dots)"/>
+<circle cx="1480" cy="470" r="520" fill="url(#halo)"/>
+<g stroke="#3FD0E8" stroke-opacity=".28" stroke-width="1.5"><line x1="1100" y1="90" x2="1330" y2="40"/><line x1="1330" y1="40" x2="1620" y2="120"/><line x1="1620" y1="120" x2="1860" y2="60"/><line x1="1620" y1="120" x2="1820" y2="330"/><line x1="1100" y1="90" x2="1060" y2="330"/><line x1="1820" y1="330" x2="1870" y2="620"/><line x1="1870" y1="620" x2="1760" y2="860"/><line x1="1060" y1="330" x2="1040" y2="700"/><line x1="1040" y1="700" x2="1200" y2="900"/><line x1="1200" y1="900" x2="1520" y2="950"/><line x1="1520" y1="950" x2="1760" y2="860"/><line x1="1330" y1="40" x2="1060" y2="330"/></g>
+<g fill="#3FD0E8"><circle cx="1100" cy="90" r="5"/><circle cx="1330" cy="40" r="7"/><circle cx="1620" cy="120" r="9"/><circle cx="1860" cy="60" r="5"/><circle cx="1820" cy="330" r="7"/><circle cx="1060" cy="330" r="6"/><circle cx="1870" cy="620" r="5"/><circle cx="1760" cy="860" r="8"/><circle cx="1040" cy="700" r="5"/><circle cx="1200" cy="900" r="7"/><circle cx="1520" cy="950" r="6"/></g>
+<g fill="none" stroke="#3FD0E8"><path d="M0,980 C320,900 640,1060 960,980 S1600,900 1920,990" stroke-opacity=".5" stroke-width="2"/><path d="M0,1010 C360,940 700,1080 1000,1010 S1620,930 1920,1020" stroke-opacity=".3" stroke-width="2"/><path d="M0,1040 C400,980 760,1090 1060,1040 S1640,970 1920,1050" stroke-opacity=".18" stroke-width="2"/></g>
+<rect width="1920" height="1080" fill="url(#fadeL)"/>
+<circle r="5" fill="#FFFFFF"><animateMotion dur="7s" repeatCount="indefinite" path="M1100,90 L1330,40 L1620,120 L1820,330 L1870,620 L1760,860 L1520,950 L1200,900 L1040,700 L1060,330 Z"/></circle>
+</svg>
+<div class="pop d2" style="position:absolute;left:1240px;top:230px;width:480px;height:480px">
+<svg aria-label="Emblema de anillos de IA agéntica" class="spin" style="position:absolute;left:0;top:0;width:480px;height:480px" viewBox="0 0 480 480"><circle cx="240" cy="240" r="230" fill="none" stroke="#3FD0E8" stroke-width="2" stroke-dasharray="4 14" stroke-opacity=".8"/><circle cx="240" cy="10" r="10" fill="#3FD0E8"/></svg>
+<svg aria-label="" class="spin-rev" style="position:absolute;left:60px;top:60px;width:360px;height:360px" viewBox="0 0 360 360"><circle cx="180" cy="180" r="170" fill="none" stroke="#2F6FD6" stroke-width="3" stroke-dasharray="120 40" stroke-opacity=".9"/><circle cx="350" cy="180" r="8" fill="#FFFFFF"/></svg>
+<div style="position:absolute;left:120px;top:120px;width:240px;height:240px;border-radius:120px;background:radial-gradient(circle,#123A8C 0%,#0A1F4D 70%);border:2px solid #3FD0E8;box-shadow:0 0 60px rgba(63,208,232,.45);display:flex;flex-direction:column;align-items:center;justify-content:center">
+<p style="font-family:'Montserrat',Arial,sans-serif;font-size:56px;font-weight:800;color:#F4F7FC;line-height:1">IA</p>
+<p style="font-family:'Montserrat',Arial,sans-serif;font-size:26px;font-weight:700;color:#3FD0E8;letter-spacing:2px">AGÉNTICA</p>
+</div>
+</div>
+<div class="rise" style="display:flex;gap:24px;align-items:center"><span class="pill">SEMNA</span><span class="meta" style="font-size:24px;letter-spacing:3px">CICLO DE CONFERENCIAS · DICIEMBRE 2026</span></div>
+<h1 class="cover-title rise d1" style="width:1080px;margin-top:40px">De los copilotos a los <b>agentes autónomos</b></h1>
+<div class="bar"></div>
+<p class="cover-sub rise d2" style="width:1000px">Diseño de soluciones empresariales con IA agéntica</p>
+<div class="rise d3" style="display:flex;gap:40px;align-items:center;margin-top:56px">
+<span class="datepill">11 dic · 18:00 h TCM · Zoom</span>
+<div><p class="speaker">Dra. Jessica López García</p><p class="meta">Maestría en Inteligencia Artificial Aplicada · Tecnológico de Monterrey</p></div>
+</div>
+<div class="rise d4" style="position:absolute;left:128px;bottom:64px;display:flex;gap:16px;align-items:center"><span class="chip">Copiloto</span><span style="color:#3FD0E8;font-size:24px">→</span><span class="chip">Agente supervisado</span><span style="color:#3FD0E8;font-size:24px">→</span><span class="chip" style="color:#07142E;background:#3FD0E8;border-color:#3FD0E8">Agente autónomo</span></div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 2–4] Pedir que respondan en el chat. Leer dos o tres respuestas en voz alta. Clic: segunda pregunta. Clic: «la distancia entre ambas respuestas es la charla». Casi todos dirán muchas a la primera y cero o casi cero a la segunda: eso es copiloto vs. agente."><section id="hook" class="blue" data-transition="fade" style="justify-content:center">
+<p class="eyebrow rise">Antes de empezar · escríbanlo en el chat de Zoom</p>
+<p class="statement rise d1">¿Cuántas tareas le delegaste hoy a una IA?</p>
+<p class="statement fragment" style="margin-top:40px">¿Y cuántas <b>terminó sola</b>?</p>
+<p class="fragment soft" style="margin-top:56px;font-size:36px;width:1400px">La distancia entre esas dos respuestas es el tema de esta noche.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 4–7] Recorrer la línea rápido. Idea: pasamos de la herramienta que sugiere a la que ejecuta. Mencionar que en noviembre de 2024 Anthropic publicó el Model Context Protocol (MCP), un estándar abierto para conectar agentes con herramientas y datos. Puente: «¿qué cambió exactamente? Veámoslo»."><section id="timeline" class="dark" data-transition="push">
+<p class="eyebrow rise">Cómo llegamos aquí</p>
+<h2 class="rise d1">Cinco años, de autocompletar a actuar</h2>
+<div class="tl">
+<div class="tl-line"></div>
+<div class="tl-item rise d1"><div class="tl-dot"></div><p class="tl-year">2021</p><p>GitHub Copilot entra en vista previa: el primer copiloto masivo</p></div>
+<div class="tl-item rise d2"><div class="tl-dot"></div><p class="tl-year">2022</p><p>ChatGPT se lanza en noviembre: la IA conversacional llega a todos</p></div>
+<div class="tl-item rise d3"><div class="tl-dot"></div><p class="tl-year">2023</p><p>Primer experimento controlado: 55.8% más rápido con copiloto</p></div>
+<div class="tl-item rise d4"><div class="tl-dot"></div><p class="tl-year">2024</p><p>Klarna lleva un agente a producción; nacen estándares para conectar herramientas</p></div>
+<div class="tl-item rise d5"><div class="tl-dot"></div><p class="tl-year">2025</p><p>Gartner: más del 40% de proyectos agénticos se cancelará; Klarna recalibra</p></div>
+<div class="tl-item rise d6"><div class="tl-dot" style="background:#F2A65A;box-shadow:0 0 24px #F2A65A"></div><p class="tl-year">2026</p><p>40% de las grandes empresas ya escala agentes</p></div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 7–10] Pedir un ejemplo del chat de cada lado. La diferencia no es el modelo, es el diseño: quién tiene la iniciativa, qué herramientas puede usar y quién responde por el resultado."><section id="salto" class="light" data-transition="push">
+<p class="eyebrow rise">El salto</p>
+<h2 class="rise d1" style="width:1500px">Un copiloto responde. Un agente actúa.</h2>
+<div class="cols">
+<div class="card rise d2"><span class="tag">Copiloto</span><h3>Asiste a una persona dentro de su flujo</h3><p>Sugiere, redacta, resume. La persona decide cada paso y ejecuta. El valor se mide en minutos ahorrados por tarea.</p></div>
+<div class="card hl rise d3"><span class="tag">Agente</span><h3>Persigue un objetivo con herramientas</h3><p>Planifica, llama sistemas (APIs, ERP, CRM), verifica resultados y escala a un humano cuando debe. El valor se mide en procesos completos.</p></div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 10–13] Dar un ejemplo empresarial por nivel. Subir de nivel solo cuando el anterior está medido y estable."><section id="espectro" class="dark" data-transition="push">
+<p class="eyebrow rise">Espectro de autonomía</p>
+<h2 class="rise d1">Cuatro niveles, no un interruptor</h2>
+<div class="steps">
+<div class="step s1 rise d2"><p class="n">01</p><h3>Asistente</h3><p>Pregunta → respuesta. Sin acceso a sistemas.</p></div>
+<div class="step s2 rise d3"><p class="n">02</p><h3>Copiloto</h3><p>Integrado en la herramienta; el humano aprueba todo.</p></div>
+<div class="step s3 rise d4"><p class="n">03</p><h3>Agente supervisado</h3><p>Ejecuta flujos de varios pasos; humano en puntos críticos.</p></div>
+<div class="step s4 rise d5"><p class="n">04</p><h3>Agente autónomo</h3><p>Opera dentro de límites definidos; el humano audita.</p></div>
+</div>
+<p class="rise d6 soft" style="margin-top:56px;width:1500px">La pregunta de diseño no es «¿agente sí o no?», sino <b style="color:#3FD0E8">¿cuánta autonomía merece este proceso?</b></p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 13–16] Seguir el punto con la mirada. Un copiloto se queda en «planificar» y te devuelve el resultado. Un agente cierra el ciclo: actúa en sistemas reales y verifica. El riesgo vive en «actuar»; el valor vive en «verificar»."><section id="loop" class="dark" data-transition="push">
+<p class="eyebrow rise">Cómo piensa un agente</p>
+<h2 class="rise d1">El ciclo que convierte un modelo en un agente</h2>
+<svg class="glow" aria-label="Ciclo del agente: percibir, planificar, actuar, verificar y volver a empezar" style="width:1664px;height:560px;margin-top:48px;animation-delay:.3s" viewBox="0 0 1664 560">
+<path d="M380,190 L450,190 M790,190 L860,190 M1200,190 L1270,190" stroke="#3FD0E8" stroke-width="4"/>
+<path d="M1440,260 C1440,500 210,500 210,260" fill="none" stroke="#3FD0E8" stroke-width="3" stroke-dasharray="10 10"/>
+<g font-family="Montserrat, Arial, sans-serif" text-anchor="middle">
+<rect x="40" y="120" width="340" height="140" rx="24" fill="#0F2452" stroke="#2A4A8F" stroke-width="3"/><text x="210" y="185" fill="#F4F7FC" font-size="36" font-weight="800">Percibir</text><text x="210" y="225" fill="#B9C6E4" font-size="24" font-family="Inter, Arial, sans-serif">datos y contexto</text>
+<rect x="450" y="120" width="340" height="140" rx="24" fill="#0F2452" stroke="#2F6FD6" stroke-width="3"/><text x="620" y="185" fill="#F4F7FC" font-size="36" font-weight="800">Planificar</text><text x="620" y="225" fill="#B9C6E4" font-size="24" font-family="Inter, Arial, sans-serif">divide el objetivo</text>
+<rect x="860" y="120" width="340" height="140" rx="24" fill="#0F2452" stroke="#2FA9D9" stroke-width="3"/><text x="1030" y="185" fill="#F4F7FC" font-size="36" font-weight="800">Actuar</text><text x="1030" y="225" fill="#B9C6E4" font-size="24" font-family="Inter, Arial, sans-serif">usa herramientas</text>
+<rect x="1270" y="120" width="340" height="140" rx="24" fill="#123A8C" stroke="#3FD0E8" stroke-width="3"/><text x="1440" y="185" fill="#F4F7FC" font-size="36" font-weight="800">Verificar</text><text x="1440" y="225" fill="#B9C6E4" font-size="24" font-family="Inter, Arial, sans-serif">¿se cumplió?</text>
+<text x="825" y="470" fill="#3FD0E8" font-size="28" font-weight="700">si no se cumplió, vuelve a empezar · si hay riesgo, escala a un humano</text>
+</g>
+<circle r="12" fill="#FFFFFF"><animateMotion dur="6s" repeatCount="indefinite" path="M210,190 L1440,190 C1440,500 210,500 210,260 Z"/></circle>
+</svg>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 16–19] Preguntar: «¿en qué grupo está su empresa?». Mensaje: la brecha no es de acceso a la tecnología sino de diseño y escalamiento."><section id="adopcion" class="light with-foot" data-transition="fade">
+<p class="eyebrow rise">Los datos · McKinsey Global Survey 2025</p>
+<h2 class="rise d1">Mucha experimentación, poca escala</h2>
+<div class="cols" style="margin-top:72px">
+<div class="card stat pop d2"><p class="big">88%</p><p>usa IA de forma regular en al menos una función del negocio</p></div>
+<div class="card stat pop d3"><p class="big">62%</p><p>al menos está experimentando con agentes de IA</p></div>
+<div class="card hl stat pop d4"><p class="big">23%</p><p>ya escala un sistema agéntico en alguna parte de la empresa</p></div>
+</div>
+<p class="rise d5" style="margin-top:48px">Y en ninguna función de negocio más del <b>10%</b> reporta agentes escalados. En 2026, el 40% de las grandes empresas (más de USD 1,000 M en ingresos) ya escala agentes, frente al 27% un año antes.</p>
+<p class="source">Fuente: McKinsey, «The state of AI in 2025» (1,993 participantes, jun–jul 2025) y «The state of AI in 2026».</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 19–22] Ambas cifras vienen de la misma fuente: la oportunidad es real, pero solo para quien diseña con casos de uso claros y ROI medible."><section id="gartner" class="dark with-foot" data-transition="fade">
+<p class="eyebrow rise">La tensión · Gartner, junio 2025</p>
+<h2 class="rise d1">La promesa y la poda, al mismo tiempo</h2>
+<div class="cols" style="margin-top:64px">
+<div class="card rise d2"><span class="tag">Hacia 2028</span><p class="big sm">33%</p><p>de las aplicaciones empresariales incluirá IA agéntica (menos del 1% en 2024)</p><p class="big sm" style="margin-top:32px">15%</p><p>de las decisiones del día a día se tomará de forma autónoma (0% en 2024)</p></div>
+<div class="card hl rise d3"><span class="tag" style="background:#F2A65A">Hacia 2027</span><p class="big sm" style="color:#F2A65A">+40%</p><p>de los proyectos agénticos será cancelado: costos crecientes, valor de negocio poco claro y controles de riesgo insuficientes</p><p class="big sm" style="color:#F2A65A;margin-top:32px">~130</p><p>de los miles de proveedores «agénticos» lo son de verdad: el resto es <i>agent washing</i></p></div>
+</div>
+<p class="source">Fuente: Gartner, comunicado de prensa del 25 de junio de 2025.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 22–25] El copiloto funciona muy bien cuando la tarea es acotada y el humano verifica. Ese es el piso desde el que se diseña un agente."><section id="caso-copilot" class="light with-foot" data-transition="push">
+<p class="eyebrow rise">Caso 1 · Copiloto · Experimento controlado</p>
+<h2 class="rise d1">GitHub Copilot: la evidencia del nivel 2</h2>
+<div style="display:flex;gap:80px;margin-top:64px;align-items:center">
+<div class="pop d2" style="width:620px"><p class="big" style="font-size:180px">55.8%</p><p style="font-size:28px;margin-top:16px">más rápido completó la tarea el grupo con IA</p></div>
+<div class="list rise d3" style="flex:1">
+<p><b>Tarea:</b> implementar un servidor HTTP en JavaScript, lo más rápido posible</p>
+<p><b>Diseño:</b> grupo con Copilot vs. grupo de control, desarrolladores reclutados</p>
+<p><b>Rigor:</b> resultado estadísticamente significativo (p = 0.0017); IC 95%: 21%–89%</p>
+<p><b>Lectura:</b> gran ganancia en tareas acotadas; el humano sigue al volante</p>
+</div>
+</div>
+<p class="source">Fuente: Peng, Kalliamvakou, Cihon y Demirer (2023), «The Impact of AI on Developer Productivity», arXiv:2302.06590 · GitHub Blog.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 25–27] Preguntar: «¿éxito total?». Ojo: son cifras reportadas por la propia empresa. Ahora veamos qué pasó después."><section id="caso-klarna" class="dark with-foot" data-transition="push">
+<p class="eyebrow rise">Caso 2 · Agente de servicio · Klarna, febrero 2024</p>
+<h2 class="rise d1">Un mes en producción, a escala global</h2>
+<div class="cols" style="margin-top:64px">
+<div class="card stat pop d2"><p class="big sm">2.3 M</p><p>conversaciones: dos tercios de los chats de servicio</p></div>
+<div class="card stat pop d3"><p class="big sm">700</p><p>agentes de tiempo completo: trabajo equivalente según la empresa</p></div>
+<div class="card stat pop d4"><p class="big sm">11→2</p><p>minutos para resolver; 25% menos consultas repetidas</p></div>
+<div class="card hl stat pop d5"><p class="big sm">$40 M</p><p>USD de mejora en utilidades estimada para 2024</p></div>
+</div>
+<p class="rise d6 soft" style="margin-top:48px">23 mercados, 24/7, más de 35 idiomas, con satisfacción reportada al nivel de los agentes humanos.</p>
+<p class="source">Fuente: Klarna, comunicado de prensa del 27 de febrero de 2024; OpenAI, caso de cliente Klarna.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 27–30] Pausa dramática antes de leer. Este es el corazón de la charla: diseñar un agente es diseñar un sistema socio-técnico, con métricas de calidad y rutas de escalamiento a humanos."><section id="klarna-giro" class="blue with-foot" data-transition="fade" style="justify-content:center">
+<p class="eyebrow rise">Caso 2 · El giro · mayo 2025</p>
+<p class="statement rise d1">Klarna vuelve a contratar <b>personas</b> para servicio al cliente.</p>
+<p class="quote rise d3">Su CEO reconoció que optimizar sobre todo por costo terminó en un servicio de menor calidad, y que el cliente siempre debe poder hablar con un humano.</p>
+<p class="rise d4 soft" style="margin-top:48px;width:1500px">Lección de diseño: el agente no falló por tecnología; falló la <b style="color:#3FD0E8">métrica</b> con la que se diseñó.</p>
+<p class="source">Fuente: entrevista de Sebastian Siemiatkowski con Bloomberg, 8 de mayo de 2025.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 30–32] Las piezas 05 y 06 son las que separan un demo de un sistema en producción."><section id="anatomia" class="dark" data-transition="push">
+<p class="eyebrow rise">Diseño · Anatomía</p>
+<h2 class="rise d1">Las seis piezas de un agente empresarial</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:64px">
+<div class="card rise d2"><h3><span style="color:#3FD0E8">01</span> Objetivo</h3><p>Un resultado de negocio medible, no una conversación.</p></div>
+<div class="card hl rise d2"><h3><span style="color:#3FD0E8">02</span> Modelo + planificación</h3><p>Razona, descompone la tarea y decide el siguiente paso.</p></div>
+<div class="card rise d3"><h3><span style="color:#3FD0E8">03</span> Herramientas</h3><p>APIs, ERP, CRM, bases de datos: lo que le permite actuar.</p></div>
+<div class="card rise d4"><h3><span style="color:#3FD0E8">04</span> Memoria y contexto</h3><p>Datos de la empresa, historial y estado del proceso.</p></div>
+<div class="card rise d5"><h3><span style="color:#3FD0E8">05</span> Barandales</h3><p>Permisos mínimos, límites de gasto, validaciones y bitácora.</p></div>
+<div class="card hl rise d6"><h3><span style="color:#3FD0E8">06</span> Humano en el bucle</h3><p>Aprobación en puntos críticos y escalamiento claro.</p></div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 32–34] Gartner advierte que muchos casos presentados como agénticos no requieren una implementación agéntica. Esta tabla es el filtro."><section id="decidir" class="light" data-transition="push">
+<p class="eyebrow rise">Diseño · Decidir</p>
+<h2 class="rise d1">¿Copiloto o agente? Cinco criterios</h2>
+<table class="rise d2">
+<tr><th>Criterio</th><th>Basta un copiloto</th><th>Justifica un agente</th></tr>
+<tr><td class="k">Pasos del proceso</td><td>Uno o dos</td><td>Muchos, encadenados entre sistemas</td></tr>
+<tr><td class="k">Volumen</td><td>Bajo o variable</td><td>Alto y repetitivo</td></tr>
+<tr><td class="k">Costo del error</td><td>Alto e irreversible</td><td>Acotado y reversible</td></tr>
+<tr><td class="k">Datos y APIs</td><td>Dispersos o sin acceso</td><td>Disponibles y gobernados</td></tr>
+<tr><td class="k">Métrica de éxito</td><td>Difusa</td><td>Clara: tiempo, costo y calidad</td></tr>
+</table>
+<p class="rise d4" style="margin-top:40px">Si no se cumplen al menos cuatro de cinco, empieza con un copiloto y mide.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 34–36] Estos cuatro patrones fueron popularizados por Andrew Ng en 2024. Mencionar que protocolos como MCP estandarizan la conexión con herramientas."><section id="patrones" class="dark" data-transition="push">
+<p class="eyebrow rise">Diseño · Patrones</p>
+<h2 class="rise d1">Cuatro patrones agénticos que sí escalan</h2>
+<div class="cols" style="margin-top:64px">
+<div class="card rise d2"><p class="big sm" style="font-size:72px">↻</p><h3>Reflexión</h3><p>El agente revisa y corrige su propio resultado antes de entregarlo.</p></div>
+<div class="card rise d3"><p class="big sm" style="font-size:72px">⚙</p><h3>Uso de herramientas</h3><p>Consulta y ejecuta en sistemas reales mediante APIs con permisos mínimos.</p></div>
+<div class="card rise d4"><p class="big sm" style="font-size:72px">☰</p><h3>Planificación</h3><p>Descompone un objetivo en pasos verificables y ajusta el plan.</p></div>
+<div class="card hl rise d5"><p class="big sm" style="font-size:72px">⇄</p><h3>Multiagente</h3><p>Agentes especializados coordinados por un orquestador.</p></div>
+</div>
+<p class="rise d6 soft" style="margin-top:48px">Regla práctica: empieza con el patrón más simple que resuelva el problema y agrega complejidad solo con evidencia.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 36–40] Preguntar en el chat antes de cada clic: «¿qué herramientas necesita?», «¿lo dejamos pagar solo?». Revelar cada tarjeta después de leer respuestas. Conectar la tarjeta 6 con Klarna: medir calidad, no solo costo."><section id="ejercicio" class="dark" data-transition="push">
+<p class="eyebrow rise">Ejercicio en vivo · diseñemos uno juntos</p>
+<h2 class="rise d1">Agente de cuentas por pagar: conciliar facturas</h2>
+<div class="ex">
+<div class="card fragment"><span class="tag">1 · Objetivo</span><h3>Factura = orden de compra = recepción</h3><p>Conciliar y dejar lista para pago en menos de 24 h.</p></div>
+<div class="card fragment"><span class="tag">2 · Herramientas</span><h3>ERP, correo y portal fiscal</h3><p>Leer facturas, consultar órdenes, validar el comprobante.</p></div>
+<div class="card fragment"><span class="tag">3 · Autonomía</span><h3>Nivel 3: supervisado</h3><p>Concilia solo; no paga solo.</p></div>
+<div class="card fragment"><span class="tag">4 · Barandales</span><h3>Montos y proveedores</h3><p>Tope por factura, solo proveedores registrados, bitácora de cada paso.</p></div>
+<div class="card hl fragment"><span class="tag">5 · Humano</span><h3>Excepciones al analista</h3><p>Diferencias de precio o cantidad se escalan con contexto.</p></div>
+<div class="card fragment"><span class="tag">6 · Métrica</span><h3>Tiempo, costo y calidad</h3><p>Errores de pago y satisfacción del proveedor, no solo ahorro.</p></div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 40–42] Un riesgo por clic. Conectar con Gartner: costos, valor poco claro y controles de riesgo insuficientes son exactamente las tres causas que menciona."><section id="riesgos" class="light" data-transition="push">
+<p class="eyebrow rise">Riesgos y gobierno</p>
+<h2 class="rise d1">Lo que cancela proyectos agénticos</h2>
+<div class="list" style="margin-top:48px">
+<p class="fragment dimmable"><b>Costos que escalan:</b> cada paso del agente consume cómputo; sin presupuesto por tarea, el ROI se evapora.</p>
+<p class="fragment dimmable"><b>Errores encadenados:</b> un fallo pequeño en el paso 2 se multiplica en el paso 8.</p>
+<p class="fragment dimmable"><b>Seguridad:</b> instrucciones maliciosas en correos o documentos (<i>prompt injection</i>) y permisos excesivos.</p>
+<p class="fragment dimmable"><b>Agent washing:</b> comprar «agentes» que solo son chatbots con otro nombre.</p>
+<p class="fragment dimmable"><b>Responsabilidad:</b> sin dueño del proceso ni bitácora, nadie responde por el resultado.</p>
+</div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 42–43] Cerrar el bloque de diseño con esta ruta práctica."><section id="roadmap" class="dark" data-transition="push">
+<p class="eyebrow rise">Ruta de implementación</p>
+<h2 class="rise d1">De piloto a producción en 90 días</h2>
+<div class="steps">
+<div class="step s2 rise d2"><p class="n">DÍAS 1–30</p><h3>Elegir y medir</h3><p>Un proceso que cumpla los cinco criterios. Línea base de tiempo, costo y calidad.</p></div>
+<div class="step s3 rise d3"><p class="n">DÍAS 31–60</p><h3>Agente supervisado</h3><p>Herramientas con permisos mínimos, humano aprueba cada acción crítica, bitácora completa.</p></div>
+<div class="step s4 rise d4"><p class="n">DÍAS 61–90</p><h3>Escalar con evidencia</h3><p>Ampliar autonomía solo donde la calidad se sostiene. Decidir: escalar, ajustar o cancelar.</p></div>
+</div>
+<p class="rise d5 soft" style="margin-top:56px;width:1500px">Cancelar a tiempo también es un buen resultado: es la disciplina que evita ser parte del 40%.</p>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 43–44] Una idea por clic; la anterior se atenúa. Pausa breve después de cada una."><section id="llevarse" class="dark" data-transition="fade">
+<p class="eyebrow rise">Para llevarse</p>
+<h2 class="rise d1">Tres ideas para su próximo proyecto</h2>
+<div style="margin-top:56px">
+<div class="idea fragment dimmable"><p class="num">01</p><p>Diseña la autonomía en proporción al riesgo, no a la moda.</p></div>
+<div class="idea fragment dimmable"><p class="num">02</p><p>Mide calidad y experiencia, no solo costo: esa es la lección de Klarna.</p></div>
+<div class="idea fragment dimmable"><p class="num">03</p><p>Empieza supervisado, escala con evidencia y cancela a tiempo.</p></div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-notes="[Min 44–45, luego preguntas] Agradecer a SEMNA y al Tec. Abrir preguntas."><section id="cierre" class="dark" data-transition="fade" style="justify-content:center">
+<p class="eyebrow rise">Cierre</p>
+<p class="statement rise d1">La IA agéntica no se compra: <b>se diseña</b>.</p>
+<div class="bar rise d2"></div>
+<p class="rise d3 soft" style="width:1400px">Objetivo medible · autonomía proporcional al riesgo · humano en el bucle · métricas de calidad, no solo de costo.</p>
+<div class="rise d4" style="margin-top:80px">
+<p class="speaker">¡Gracias! · Preguntas</p>
+<p class="meta">Dra. Jessica López García</p>
+</div>
+<p class="rise d5" style="margin-top:48px;font-size:24px;color:#8FA0C8;width:1664px">Fuentes: McKinsey, The state of AI 2025 y 2026 · Gartner, 25 jun 2025 · Peng et al. (2023), arXiv:2302.06590 · Klarna, 27 feb 2024 · Bloomberg, 8 may 2025</p>
+
+</section>
+</div>
+</div>
+<div id="progress"></div><div id="counter"></div><div id="notes"></div>
+<div id="help">→ / clic: avanzar · ← : regresar · F: pantalla completa · N: notas · B: pantalla negra</div>
+<script>
+const frames=[...document.querySelectorAll('.frame')];
+const stage=document.getElementById('stage');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+function frags(f){return [...f.querySelectorAll('.fragment')];}
+function show(n,dir){
+  if(n<0||n>=frames.length)return;
+  const prev=frames[i];
+  const trans=(dir>0?prev:frames[n]).querySelector('section').dataset.transition||'fade';
+  frames.forEach(f=>f.classList.remove('active','push','back'));
+  const f=frames[n];
+  void f.offsetWidth;
+  f.classList.add('active');
+  if(trans==='push')f.classList.add(dir<0?'back':'push');
+  // replay inner animations
+  f.querySelectorAll('*').forEach(el=>{const a=el.style.animation;el.style.animation='none';void el.offsetWidth;el.style.animation=a;});
+  // fragments: going back shows all, going forward hides all
+  frags(f).forEach(x=>{x.classList.toggle('visible',dir<0);x.classList.remove('current-fragment');});
+  i=n;
+  document.getElementById('progress').style.width=((i+1)/frames.length*100)+'%';
+  document.getElementById('counter').textContent=(i+1)+' / '+frames.length;
+  document.getElementById('notes').textContent=f.dataset.notes;
+  location.hash='#'+(i+1);
+}
+function next(){
+  const hidden=frags(frames[i]).filter(x=>!x.classList.contains('visible'));
+  if(hidden.length){frags(frames[i]).forEach(x=>x.classList.remove('current-fragment'));hidden[0].classList.add('visible','current-fragment');return;}
+  show(i+1,1);
+}
+function prev(){
+  const vis=frags(frames[i]).filter(x=>x.classList.contains('visible'));
+  if(vis.length){const last=vis[vis.length-1];last.classList.remove('visible','current-fragment');if(vis.length>1)vis[vis.length-2].classList.add('current-fragment');return;}
+  show(i-1,-1);
+}
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter','n'].includes(k)&&k!=='n'){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home')show(0,-1);
+  else if(k==='End')show(frames.length-1,1);
+  else if(k==='f'||k==='F'||k==='F5'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='n'||k==='N'||k==='s'||k==='S'){const n=document.getElementById('notes');n.style.display=n.style.display==='block'?'none':'block';}
+  else if(k==='b'||k==='B'||k==='.'){document.body.style.opacity=document.body.style.opacity==='0'?'1':'0';}
+});
+addEventListener('click',e=>{if(e.target.closest('#notes'))return;(e.clientX<innerWidth*0.25?prev:next)();});
+addEventListener('contextmenu',e=>{e.preventDefault();prev();});
+setTimeout(()=>document.getElementById('help').style.opacity=0,6000);
+const start=parseInt(location.hash.slice(1))-1;
+i=0;show(isNaN(start)?0:Math.max(0,Math.min(start,frames.length-1)),1);
+</script>
+</body></html>
